@@ -1,9 +1,9 @@
 [submodule "client-android"]
 	path = client-android
-	url = https://review.jami.net/jami-client-android
+	url = https://github.com/yujifei/jami-client-android.git
 [submodule "daemon"]
 	path = daemon
-	url = https://review.jami.net/jami-daemon
+	url = https://github.com/yujifei/jami-daemon.git
 [submodule "client-macosx"]
 	path = client-macosx
 	url = https://review.jami.net/jami-client-macos
@@ -12,7 +12,7 @@
 	url = https://review.jami.net/jami-client-ios
 [submodule "client-qt"]
 	path = client-qt
-	url = https://review.jami.net/jami-client-qt
+	url = https://github.com/yujifei/jami-client-qt.git
 [submodule "plugins"]
 	path = plugins
 	url = https://review.jami.net/jami-plugins
