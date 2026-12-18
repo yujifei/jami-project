@@ -21,3 +21,7 @@ manual-download
 /lanqiao/*.jks
 /lanqiao/*.apk
 /lanqiao/*.exe
+/lanqiao/windows/stage/
+/lanqiao/windows/*.exe
+/lanqiao/windows/uninstall-files.nsh
+/lanqiao/windows/windows-files.sha256
