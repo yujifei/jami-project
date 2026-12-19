@@ -43,15 +43,26 @@ Windows 和 Android 分别固定到各自验证过的核心版本，请保留子
 
 目录与 DHT 引导、TURN 中转各自独立。未生成私有配置时仍使用 Jami 公共目录。
 自建部署请参阅 lanqiao/directory/README.md，并在上述 JSON 增加 directory_url 和
-directory_token。两个客户端的核心都要配置并重新编译。私有版只在指定目录中
+directory_token、network_id。两个客户端的核心都要配置并重新编译。私有版只在指定目录中
 注册和查询普通用户名，不回退到官方目录，不支持跨目录的用户名查询。
 同名不代表同一人。首次联系建议核对 Jami ID。仅切换目录不会迁移旧用户名，
-也不影响现有身份密钥。完整 Jami ID 仍可用于联系其他网络节点。
+也不影响现有身份密钥。
+
+独立设备发现网络
+----------------
+
+部署 OpenDHT 时使用 dhtnode -s -p 4222 -n NETWORK_ID，移除公共 -b 参数。
+NETWORK_ID 是与客户端 network_id 相同的 1 至 2147483647 之间的整数。
+使用独立的节点状态文件，迁移时同步升级两端，配置私有 TURN 和用户名目录。
+网络编号用于分隔路由，不能代替成员身份认证。知道编号且能连上服务的节点仍可加入。
+两端保留局域网发现，禁用公共 DHT 代理列表。Windows 私有版禁用上游更新、
+在线插件商店和词典下载。Android 使用 noPush 常驻服务。
+私有版会覆盖旧账号的引导、代理和中转设置。请先备份账号。
 
 Windows 打包
 ------------
 
-以 -DBUILD_VERSION=20261110.2 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 Jami.exe、jami.ico、
+以 -DBUILD_VERSION=20261110.3 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 Jami.exe、jami.ico、
 COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程序会包含整个目录。
 在 lanqiao/windows 下使用 Python 3.11 或更高版本运行 python manifest.py，
 脚本将从 client-qt/extras/packaging/windows-ca 校验并复制 Mozilla 根证书和许可文本。
@@ -59,7 +70,7 @@ COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程�
 
 安装后运行 Jami.exe --check-name-service 可只读测试默认用户名目录。
 测试使用固定的虚拟用户名，不读取账号或提交注册。进程退出码 0 表示收到了
-HTTP 200 或 404 响应，1 表示连接或服务异常，2 表示超时。
+HTTP 200 或 404 响应。私有版还校验目录 JSON 结构。1 表示连接或服务异常，2 表示超时。
 此修复不修改 Windows 系统信任库。发布新版时应复核 curl 发布的 Mozilla
 证书包，同时更新客户端和 manifest.py 中的 SHA-256。
 

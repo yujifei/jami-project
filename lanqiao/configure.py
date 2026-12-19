@@ -31,7 +31,10 @@ def generate(daemon, settings):
     }
     url = settings.get("directory_url")
     token = settings.get("directory_token")
-    if url is not None or token is not None:
+    network = settings.get("network_id")
+    if url is not None or token is not None or network is not None:
+        if type(network) is not int or not 1 <= network <= 2147483647:
+            raise ValueError("Set network_id to the nonzero integer used by your private dhtnode")
         if not isinstance(url, str) or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/lanqiao/v1", url):
             raise ValueError("Expected https://host/lanqiao/v1")
         if not isinstance(token, str) or not re.fullmatch(r"[0-9a-f]{64}", token):
@@ -39,6 +42,7 @@ def generate(daemon, settings):
         outputs["lanqiao_directory.h"] = (
             '#pragma once\n#define LANQIAO_DIRECTORY_URL ' + json.dumps(url)
             + '\n#define LANQIAO_DIRECTORY_TOKEN ' + json.dumps(token) + '\n'
+            + f'#define LANQIAO_NETWORK_ID {network}U\n'
         )
     elif (directory / "lanqiao_directory.h").exists():
         raise ValueError("Review the existing private directory header before switching back")

@@ -23,8 +23,8 @@
 
 ## 客户端
 
-在仓库外的构建配置中加入 directory_url 和 directory_token，前者使用 https://chat.example.org/lanqiao/v1 的格式，后者使用上述访问凭据。从主仓库按 README 生成两端的本地配置。生成的 lanqiao_directory.h 不进入 Git。私有安装包含可提取的共享凭据，只有受信设备可以获得安装包。轮换凭据时要同步更新客户端。
+在仓库外的构建配置中加入 directory_url、directory_token 和 network_id。目录 URL使用 https://chat.example.org/lanqiao/v1 的格式，目录令牌使用上述访问凭据。网络编号见主仓库说明。从主仓库按 README 生成两端的本地配置。生成的 lanqiao_directory.h 不进入 Git。私有安装包含可提取的共享凭据，只有受信设备可以获得安装包。轮换凭据时要同步更新客户端。
 
 ## 检查
 
-未认证查询应返回 401。认证后，未知名字返回 404，格式错误返回 400。注册要求与 Jami ID 匹配的账号公钥及用户名签名。冲突返回 409。使用固定的用户名目录不能将公共 DHT 隔离成专用网络。客户端可用完整 Jami ID 联系其他人，不会回退到公共目录查名。
+未认证查询应返回 401。认证后，未知名字返回 404，格式错误返回 400。注册要求与 Jami ID 匹配的账号公钥及用户名签名。冲突返回 409。请把 Nginx 目录 location 的 include 写进证书续期使用的站点模板。运行续期脚本后，检查经公网 HTTPS 查询随机合法名字时返回的 JSON 中 error 等于 "Not found"。HTML 404 表示请求没有到达目录。私有客户端不会回退到公共目录查名。
