@@ -1,0 +1,28 @@
+[Unit]
+Description=LanQiao private Jami name directory
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=lanqiao-directory
+StateDirectoryMode=0700
+LoadCredential=directory-token:/etc/lanqiao-directory/token
+ExecStart=/usr/bin/python3 -IB /opt/lanqiao-directory/directory.py
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectKernelModules=true
+RestrictAddressFamilies=AF_INET AF_UNIX
+CapabilityBoundingSet=
+UMask=0077
+MemoryMax=100M
+TasksMax=8
+
+[Install]
+WantedBy=multi-user.target

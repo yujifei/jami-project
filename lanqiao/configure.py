@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 
 HEADER = """#pragma once
@@ -28,6 +29,19 @@ def generate(daemon, settings):
         "private_relay.inc": values["password"] + "\n",
         "lanqiao_local.h": HEADER.format(**values),
     }
+    url = settings.get("directory_url")
+    token = settings.get("directory_token")
+    if url is not None or token is not None:
+        if not isinstance(url, str) or not re.fullmatch(r"https://[a-zA-Z0-9.-]+/lanqiao/v1", url):
+            raise ValueError("Expected https://host/lanqiao/v1")
+        if not isinstance(token, str) or not re.fullmatch(r"[0-9a-f]{64}", token):
+            raise ValueError("Expected a 32-byte hex directory credential")
+        outputs["lanqiao_directory.h"] = (
+            '#pragma once\n#define LANQIAO_DIRECTORY_URL ' + json.dumps(url)
+            + '\n#define LANQIAO_DIRECTORY_TOKEN ' + json.dumps(token) + '\n'
+        )
+    elif (directory / "lanqiao_directory.h").exists():
+        raise ValueError("Review the existing private directory header before switching back")
     for name, data in outputs.items():
         target = directory / name
         if target.is_symlink():
