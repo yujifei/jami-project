@@ -61,9 +61,9 @@ directory_url、directory_token 和 network_id。此时忽略静态中转用户�
 
 从 Android 516 起，应用 ID 为 io.github.yujifei.lanqiao。旧包的数据不会自动迁移，
 请先完成设备关联或账号恢复。更新同包应用时须保留原签名。
-Windows 20261110.9 和 Android 517 在列表中仅显示一个“自己”。多条个人会话并存时，
-优先选择有后续记录的会话，再按创建时间和会话 ID 排序。Windows 可从“发给自己”
-菜单打开其他历史会话。不会合并或删除已有会话。
+Windows 20261110.10 和 Android 518 将同一账号的多条个人会话按时间合并显示，
+相同消息 ID 只显示一次。保留原会话和附件。两台设备需同时在线才能补齐离线消息，
+Android 请保持应用在前台。两个客户端均已移除捐助入口。
 
 独立设备发现网络
 ----------------
@@ -79,7 +79,7 @@ NETWORK_ID 是与客户端 network_id 相同的 1 至 2147483647 之间的整数
 Windows 打包
 ------------
 
-以 -DBUILD_VERSION=20261110.9 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
+以 -DBUILD_VERSION=20261110.10 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
 COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程序会包含整个目录。
 在 lanqiao/windows 下使用 Python 3.11 或更高版本运行 python manifest.py，
 脚本将从 client-qt/extras/packaging/windows-ca 校验并复制 Mozilla 根证书和许可文本。
