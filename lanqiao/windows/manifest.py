@@ -2,7 +2,8 @@ from pathlib import Path
 import hashlib
 import shutil
 stage=Path('stage')
-assert (stage/'Jami.exe').is_file()
+assert (stage/'LanQiao.exe').is_file()
+assert (stage/'LanQiao.ico').is_file()
 assert (stage/'platforms/qwindows.dll').is_file()
 assert (stage/'Qt6Core.dll').is_file()
 assert (stage/'qml/QtQuick').is_dir()

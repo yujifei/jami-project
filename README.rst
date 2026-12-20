@@ -48,6 +48,23 @@ directory_token、network_id。两个客户端的核心都要配置并重新编�
 同名不代表同一人。首次联系建议核对 Jami ID。仅切换目录不会迁移旧用户名，
 也不影响现有身份密钥。
 
+邀请制与多设备登录
+------------------
+
+要启用邀请制，在私有配置中设置 invite_only 为 true，并提供 bootstrap、turn、realm、
+directory_url、directory_token 和 network_id。此时忽略静态中转用户名和密码。
+客户端通过成员认证获得临时中转凭据。服务端需提供 /challenge、/join、/session
+以及 /vault/save、/vault/start、/vault/open 接口。仓库中的基础目录示例仅提供名称服务，
+无法单独满足这些要求。生产服务端、邀请管理工具和私有配置不包含在客户端分支中。
+在已登录设备上设置登录密码后，另一台设备可用用户名和密码恢复账号。
+服务器保存加密的账号备份，请使用独立的强密码。账号恢复不提供完整聊天历史备份。
+
+从 Android 516 起，应用 ID 为 io.github.yujifei.lanqiao。旧包的数据不会自动迁移，
+请先完成设备关联或账号恢复。更新同包应用时须保留原签名。
+Windows 20261110.9 和 Android 517 在列表中仅显示一个“自己”。多条个人会话并存时，
+优先选择有后续记录的会话，再按创建时间和会话 ID 排序。Windows 可从“发给自己”
+菜单打开其他历史会话。不会合并或删除已有会话。
+
 独立设备发现网络
 ----------------
 
@@ -62,13 +79,13 @@ NETWORK_ID 是与客户端 network_id 相同的 1 至 2147483647 之间的整数
 Windows 打包
 ------------
 
-以 -DBUILD_VERSION=20261110.3 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 Jami.exe、jami.ico、
+以 -DBUILD_VERSION=20261110.9 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
 COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程序会包含整个目录。
 在 lanqiao/windows 下使用 Python 3.11 或更高版本运行 python manifest.py，
 脚本将从 client-qt/extras/packaging/windows-ca 校验并复制 Mozilla 根证书和许可文本。
 再运行 makensis installer.nsi。不要将私有安装包上传到代码托管平台。
 
-安装后运行 Jami.exe --check-name-service 可只读测试默认用户名目录。
+安装后运行 LanQiao.exe --check-name-service 可只读测试默认用户名目录。
 测试使用固定的虚拟用户名，不读取账号或提交注册。进程退出码 0 表示收到了
 HTTP 200 或 404 响应。私有版还校验目录 JSON 结构。1 表示连接或服务异常，2 表示超时。
 此修复不修改 Windows 系统信任库。发布新版时应复核 curl 发布的 Mozilla
