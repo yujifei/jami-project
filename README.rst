@@ -67,6 +67,7 @@ Android 请保持应用在前台。两个客户端均已移除捐助入口。
 Android 519 修复拨给自己时拨号页过早退出的问题，并在语音接通后保留通话控制按钮。
 Windows 20261110.12 和 Android 520 在同一账号设备间同步昵称及头像，重连时核对名片的修改时间。
 已下载的常见音视频附件可直接在蓝桥内播放。实际支持的编码取决于设备解码能力。
+Windows 20261110.13 拨打同一账号时跳过本机，优先使用已连接的其他设备。语音和视频通话均适用。
 
 独立设备发现网络
 ----------------
@@ -82,7 +83,7 @@ NETWORK_ID 是与客户端 network_id 相同的 1 至 2147483647 之间的整数
 Windows 打包
 ------------
 
-以 -DBUILD_VERSION=20261110.12 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
+以 -DBUILD_VERSION=20261110.13 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
 COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程序会包含整个目录。
 在 lanqiao/windows 下使用 Python 3.11 或更高版本运行 python manifest.py，
 脚本将从 client-qt/extras/packaging/windows-ca 校验并复制 Mozilla 根证书和许可文本。
