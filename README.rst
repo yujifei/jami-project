@@ -71,6 +71,9 @@ Windows 20261110.13 拨打同一账号时跳过本机，优先使用已连接的
 Windows 20261110.14 和 Android 521 更新了聊天页的头像、气泡和时间分组。
 新版单聊记录可按原始类型回拨，旧记录可选择语音或视频。两端均保护自己的联系人和会话。
 Windows 20261110.15 和 Android 522 在“自己”会话里按发送设备排列消息。当前设备发送的消息显示在右侧，其他设备发送的消息显示在左侧。历史消息使用原始提交的设备信息，无需迁移。
+Windows 20261110.16 和 Android 523 更新了聊天输入区。
+Windows 使用上方工具栏和右下角发送按钮。按 Alt+S 发送，Shift+Enter 换行。使用剪刀截图后，按 Ctrl+V 粘贴。
+Android 点击语音图标切换到按住说话，点击麦克风录音预览。轻点笑脸插入表情，长按发送默认表情。通过加号或长按发送按钮选择照片和文件。
 
 独立设备发现网络
 ----------------
@@ -86,7 +89,7 @@ NETWORK_ID 是与客户端 network_id 相同的 1 至 2147483647 之间的整数
 Windows 打包
 ------------
 
-以 -DBUILD_VERSION=20261110.15 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
+以 -DBUILD_VERSION=20261110.16 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
 COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程序会包含整个目录。
 在 lanqiao/windows 下使用 Python 3.11 或更高版本运行 python manifest.py，
 脚本将从 client-qt/extras/packaging/windows-ca 校验并复制 Mozilla 根证书和许可文本。
