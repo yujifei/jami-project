@@ -71,9 +71,11 @@ Windows 20261110.13 拨打同一账号时跳过本机，优先使用已连接的
 Windows 20261110.14 和 Android 521 更新了聊天页的头像、气泡和时间分组。
 新版单聊记录可按原始类型回拨，旧记录可选择语音或视频。两端均保护自己的联系人和会话。
 Windows 20261110.15 和 Android 522 在“自己”会话里按发送设备排列消息。当前设备发送的消息显示在右侧，其他设备发送的消息显示在左侧。历史消息使用原始提交的设备信息，无需迁移。
-Windows 20261110.18 和 Android 525 支持已启用成员在账户设置中生成一次性邀请码，需要支持 /invite 接口的私有目录。
+Windows 20261110.19 和 Android 526 支持已启用成员在账户设置中生成一次性邀请码，需要支持 /invite 接口的私有目录。
 Windows 使用上方工具栏和右下角发送按钮。按 Alt+S 发送，Shift+Enter 换行。点击剪刀后拖动框选，松开鼠标会把截图加入当前会话的待发送区。可点缩略图上的叉号移除，按 Esc 或右键取消框选。
 Android 点击语音图标切换到按住说话，点击麦克风录音预览。轻点笑脸插入表情，长按发送默认表情。通过加号或长按发送按钮选择照片和文件。
+
+精简包保留中文与英文。Windows 打包时排除其他平台资源、开发工具和备用 Qt 样式。Android 手机包移除电视和车机入口，安装时会解压原生库，下载量减少但安装占用可能增加。使用 -PlanqiaoDirectLoad=true 构建可直接从 APK 加载原生库的版本，节省安装空间。
 
 独立设备发现网络
 ----------------
@@ -89,11 +91,11 @@ NETWORK_ID 是与客户端 network_id 相同的 1 至 2147483647 之间的整数
 Windows 打包
 ------------
 
-以 -DBUILD_VERSION=20261110.18 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
+以 -DBUILD_VERSION=20261110.19 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
 COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程序会包含整个目录。
 在 lanqiao/windows 下使用 Python 3.11 或更高版本运行 python manifest.py，
 脚本将从 client-qt/extras/packaging/windows-ca 校验并复制 Mozilla 根证书和许可文本。
-再运行 makensis installer.nsi。不要将私有安装包上传到代码托管平台。
+在干净的发布目录运行 python slim.py，生成 slim-stage、升级清单与精简版卸载清单。再运行 makensis installer.nsi。不要将私有安装包上传到代码托管平台。
 
 安装后运行 LanQiao.exe --check-name-service 可只读测试默认用户名目录。
 测试使用固定的虚拟用户名，不读取账号或提交注册。进程退出码 0 表示收到了
