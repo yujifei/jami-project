@@ -80,6 +80,9 @@ Android 点击语音图标切换到按住说话，点击麦克风录音预览。
 Windows 20261110.21 与 Android 528 需要在私有目录启用 /friends 接口，并在 /session 返回好友快照。
 好友申请需由接收方确认。服务器按账号对保存状态及唯一会话编号，聊天内容仍由设备同步。双方需更新客户端。旧会话不自动授权。
 
+Windows 20261110.22 收到新消息时会闪烁任务栏按钮。Android 529 支持通知栏和应用图标角标，请允许通知、桌面角标及后台运行。角标样式由桌面决定。
+已静音的会话和正在查看的聊天不重复提醒。同一账号其他设备发到“自己”的消息也能提醒。
+
 精简包保留中文与英文。Windows 打包时排除其他平台资源、开发工具和备用 Qt 样式。Android 手机包移除电视和车机入口，安装时会解压原生库，下载量减少但安装占用可能增加。使用 -PlanqiaoDirectLoad=true 构建可直接从 APK 加载原生库的版本，节省安装空间。
 
 独立设备发现网络
@@ -96,7 +99,7 @@ NETWORK_ID 是与客户端 network_id 相同的 1 至 2147483647 之间的整数
 Windows 打包
 ------------
 
-以 -DBUILD_VERSION=20261110.21 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
+以 -DBUILD_VERSION=20261110.22 配置 Windows 构建。在 lanqiao/windows/stage 中准备干净的发布目录，包含 LanQiao.exe、LanQiao.ico、
 COPYING、Qt 运行库和资源文件。仅放入可分发的文件，安装程序会包含整个目录。
 在 lanqiao/windows 下使用 Python 3.11 或更高版本运行 python manifest.py，
 脚本将从 client-qt/extras/packaging/windows-ca 校验并复制 Mozilla 根证书和许可文本。
